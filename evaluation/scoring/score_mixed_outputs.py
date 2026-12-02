@@ -198,7 +198,7 @@ def summarize(rows):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Deterministic scorer for chem_core_mixed_autoscore_v1 outputs.")
+    parser = argparse.ArgumentParser(description="Deterministic scorer for SeeChem outputs.")
     parser.add_argument("--outputs", required=True, help="Model output JSONL with sample_id and model_output/raw_response/parsed_output.")
     parser.add_argument("--scoring", required=True, help="Scoring metadata JSON.")
     parser.add_argument("--out-dir", required=True, help="Output directory for scored records and summary.")

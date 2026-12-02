@@ -199,7 +199,7 @@ def main() -> None:
             handle.write(json.dumps(result, ensure_ascii=False, sort_keys=True) + "\n")
             handle.flush()
         state = {
-            "schema_version": "seechem-v1.3-calibration-inference-state-2", "status": "running",
+            "schema_version": "seechem-inference-state", "status": "running",
             "started_at": started, "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "mode": args.mode, "visual_control": args.visual_control, "planned": len(records),
             "completed_without_error": completed, "errors_this_run": errors, "last_sample_id": sample_id,

@@ -84,10 +84,10 @@ def write_split_files(payload, meta):
 def update_manifest(patched_ids):
     manifest_path = ROOT / "manifests/package_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    manifest["package_name"] = "chem_core_mixed_autoscore_v1_1"
-    manifest["base_package"] = "chem_core_mixed_autoscore_v1"
+    manifest["package_name"] = "chem_core_mixed_autoscore_protocol"
+    manifest["base_package"] = "chem_core_mixed_autoscore_base"
     manifest["protocol_patch"] = {
-        "version": "v1_1",
+        "protocol": "json_only",
         "prompt_json_only_instructions_added": True,
         "structured_string_schema_patched_to_object_schema": patched_ids,
         "sample_id_changed": False,
@@ -102,9 +102,9 @@ def update_manifest(patched_ids):
 def update_readme():
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
-    text = text.replace("chem_core_mixed_autoscore_v1", "chem_core_mixed_autoscore_v1_1")
-    text += "\n## v1.1 Protocol Patch\n\n"
-    text += "v1.1 is a protocol patch over v1. It does not change sample ids, gold answers, image paths, source QA, or images. It adds explicit JSON-only prompt restrictions, patches one structured string schema into an object schema with an `answer` field, and extends scorer summary fields while keeping compatibility aliases.\n"
+    text = text.replace("chem_core_mixed_autoscore_base", "chem_core_mixed_autoscore_protocol")
+    text += "\n## JSON Output Protocol\n\n"
+    text += "This patch adds the JSON output protocol to the base package. It does not change sample ids, gold answers, image paths, source QA, or images. It adds explicit JSON-only prompt restrictions, patches one structured string schema into an object schema with an `answer` field, and extends scorer summary fields while keeping compatibility aliases.\n"
     path.write_text(text, encoding="utf-8")
 
 
@@ -125,8 +125,8 @@ def main():
     parser.add_argument("--package-root", type=Path, required=True)
     args = parser.parse_args()
     ROOT = args.package_root
-    PACKAGE_DIR = ROOT / "chem_core_mixed_autoscore_v1_1_package"
-    OLD_PACKAGE_DIR = ROOT / "chem_core_mixed_autoscore_v1_package"
+    PACKAGE_DIR = ROOT / "chem_core_mixed_autoscore_protocol_package"
+    OLD_PACKAGE_DIR = ROOT / "chem_core_mixed_autoscore_base_package"
     PROTOCOL_LINES = [
         "Do not include explanations.",
         "Do not include markdown.",

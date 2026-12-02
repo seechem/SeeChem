@@ -62,8 +62,8 @@ def convert_payload(row, meta):
     old_type = row["eval_type"]
     new = dict(row)
     source_trace = dict(new.get("source_trace") or {})
-    source_trace["v1_2_original_eval_type"] = old_type
-    source_trace["v1_2_protocol"] = "choice_or_fillblank"
+    source_trace["original_eval_type"] = old_type
+    source_trace["evaluation_protocol"] = "choice_or_fillblank"
     new["source_trace"] = source_trace
     question = new.get("question") or ""
     schema = (meta or {}).get("schema") or (new.get("output_contract") or {}).get("schema") or {}
@@ -162,11 +162,11 @@ def main():
         (PKG / f"scoring/{name}_scoring.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     summary = {
-        "package_name": "chem_core_mixed_autoscore_v1_2_choice_fillblank",
-        "source_package": "chem_core_mixed_autoscore_v1_1",
+        "package_name": "chem_core_mixed_autoscore_choice_fillblank",
+        "source_package": "chem_core_mixed_autoscore_protocol",
         "total": len(converted_payload),
         "eval_type_counts": dict(Counter(row["eval_type"] for row in converted_payload)),
-        "original_eval_type_counts": dict(Counter((row.get("source_trace") or {}).get("v1_2_original_eval_type", row["eval_type"]) for row in converted_payload)),
+        "original_eval_type_counts": dict(Counter((row.get("source_trace") or {}).get("original_eval_type", row["eval_type"]) for row in converted_payload)),
         "read_only_source": True,
         "api_called": False,
         "model_run": False,

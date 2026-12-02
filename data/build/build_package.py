@@ -474,7 +474,7 @@ def main():
     parser.add_argument("--source-root", type=Path, required=True)
     args = parser.parse_args()
     ROOT = args.source_root
-    PKG = ROOT / "open_model_packages" / "chem_core_mixed_autoscore_v1"
+    PKG = ROOT / "open_model_packages" / "chem_core_mixed_autoscore_base"
     SOURCE_4148 = ROOT / "parent_centered_3d_mol_reasoning_benchmark" / "analysis" / "parent_consistent_expansion_v2_all_tasks" / "outputs" / "selected_qa_parent_consistent_expansion_v2_per_parent_complete_round1_v2.jsonl"
     SOURCE_4221 = ROOT / "parent_centered_3d_mol_reasoning_benchmark" / "analysis" / "parent_consistent_expansion_v2_all_tasks" / "outputs" / "selected_qa_parent_consistent_expansion_v2_final8_plus5100_fill_v2.jsonl"
     CANDIDATES = PKG / "reports" / "source_candidates.txt"
@@ -742,7 +742,7 @@ def main():
     write_csv(PKG / "reports" / "task_layer_eval_type_counts.csv", task_layer_rows)
 
     manifest = {
-        "package_name": "chem_core_mixed_autoscore_v1",
+        "package_name": "chem_core_mixed_autoscore_base",
         "package_type": "mixed_auto_scorable_open_model_evaluation",
         "primary_source": str(SOURCE_4221),
         "secondary_source": str(SOURCE_4148),
@@ -761,7 +761,7 @@ def main():
     }
     write_json(PKG / "manifests" / "package_manifest.json", manifest)
 
-    readme = f"""# chem_core_mixed_autoscore_v1
+    readme = f"""# chem_core_mixed_autoscore_base
 
 This is a mixed auto-scorable release for open-model evaluation.
 
@@ -799,7 +799,7 @@ The old mixed benchmark files are not suitable for direct option-label-only MCQ 
 """
     (PKG / "README.md").write_text(readme, encoding="utf-8")
 
-    package_dir = PKG / "chem_core_mixed_autoscore_v1_package"
+    package_dir = PKG / "chem_core_mixed_autoscore_base_package"
     if package_dir.exists():
         shutil.rmtree(package_dir)
     package_dir.mkdir(parents=True)

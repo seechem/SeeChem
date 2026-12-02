@@ -1,7 +1,7 @@
 # SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models
 
 This paper has been accepted to the **AAAI 2027 Main Technical Track**. This repository provides the
-evaluation tools for the **AAAI v1.2** benchmark.
+evaluation tools for the **SeeChem** benchmark.
 
 ## Quick start
 
@@ -31,7 +31,7 @@ dataset = load_dataset("AI4Chem-Research/SeeChem", "stage1", split="test")
 ```
 
 
-[Download the AAAI v1.2 evaluation archive](https://github.com/AI4Chem-Research/SeeChem/releases/download/aaai-v1.2-eval/seechem-aaai-v1.2-eval.zip).
+[Download the SeeChem evaluation archive](https://github.com/AI4Chem-Research/SeeChem/releases/download/evaluation-data/seechem-evaluation.zip).
 It contains `eval.jsonl`, `scoring.json`, **380 PNGs**, and a checksum
 manifest. It covers **5,421 questions** spanning CIP priority, Re/Si face,
 E2 anti-periplanar geometry, Bürgi–Dunitz approach, and torsion preference.
@@ -44,11 +44,11 @@ python3 evaluation/quickstart.py --predictions predictions.jsonl --scoring data/
 The downloadable archive preserves the frozen prompts and scoring targets,
 uses portable image paths, and omits internal provenance. Historical QA
 records include known issues, including 17 prompt/schema mismatches flagged by
-a release audit. Treat this as the historical v1.2 evaluation snapshot.
+a release audit. Treat this as the historical evaluation snapshot.
 
 ## Historical results
 
-Whole-question strict accuracy on the 5,421-question AAAI v1.2 replay was
+Whole-question strict accuracy on the 5,421-question SeeChem replay was
 36.06% for GPT-5.5, 35.29% for Qwen3-VL-32B, and 29.55% for InternVL3.5-14B.
 These are historical replay results. The bundled quick start checks the
 software against illustrative predictions.
@@ -64,7 +64,7 @@ Camera-ready author metadata and the proceedings link will be added when finaliz
 Run these commands from the repository root. Use Python with PyTorch, Pillow,
 and Transformers installed for GPU inference. The scorer uses the Python
 standard library. The example filenames below stand for your own local copies
-of the SeeChem v1.2 evaluation payload, scoring metadata, and model checkpoint.
+of the SeeChem evaluation payload, scoring metadata, and model checkpoint.
 
 ```text
 data/
@@ -91,7 +91,7 @@ JSONL and its checksums with the release.
 
 ## Model downloads
 
-These checkpoints match the model or variant names in the archived AAAI v1.2
+These checkpoints match the model or variant names in the archived SeeChem
 runs. The exact historical Hub commit is unavailable for some checkpoints.
 Models with a native adapter or a model-specific decoding protocol require that
 adapter or protocol to reproduce the historical score.
@@ -196,7 +196,7 @@ BASE_MODEL=models/base-checkpoint \
 EVAL_ROOT=outputs/comparison \
 PAYLOAD=data/eval.jsonl \
 SCORING=data/scoring.json \
-bash training/run_seechem_v1_2_after_sft.sh
+bash training/run_seechem_after_sft.sh
 ```
 
 The SFT comparison driver expects an existing checkpoint. The fine-tuning
@@ -209,5 +209,5 @@ from the machine that generated them.
 ## License
 
 SeeChem source code is available under the [Apache License 2.0](LICENSE).
-The SeeChem AAAI v1.2 benchmark questions, images, and annotations are also
+The SeeChem benchmark questions, images, and annotations are also
 licensed under Apache-2.0. Linked model weights retain their upstream licenses.

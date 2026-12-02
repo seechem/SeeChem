@@ -30,7 +30,7 @@ write_status() {
     --arg state "$state" \
     --arg detail "$detail" \
     --arg updated_at "$(date --iso-8601=seconds)" \
-    --arg benchmark "SeeChem-v1.2-final" \
+    --arg benchmark "SeeChem" \
     --arg payload "$PAYLOAD" \
     --arg payload_sha256 "$(sha256sum "$PAYLOAD" | awk '{print $1}')" \
     --arg runner_sha256 "$(sha256sum "$RUNNER" | awk '{print $1}')" \
