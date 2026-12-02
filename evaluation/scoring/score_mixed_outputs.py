@@ -119,6 +119,12 @@ def score_record(meta, output_record):
         "field_correct": 0,
         "field_total": 0,
     }
+    if output_record.get("inference_error"):
+        if eval_type in {"mcq", "enum", "atom_id", "fill_blank"}:
+            result["field_total"] = 1
+        else:
+            result["field_total"] = len(dict(flatten_fields(meta["gold"])))
+        return result
     if not parseable:
         return result
     result["schema_valid"] = schema_valid(parsed, meta.get("schema"))

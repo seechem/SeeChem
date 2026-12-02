@@ -13,7 +13,8 @@ python3 evaluation/quickstart.py
 
 The command checks the bundled images, scores illustrative predictions for three
 real benchmark questions, and compares the scores with the expected values.
-It should report **2 correct, 2 parseable, and 1 inference failure**.
+It should report **2 correct, 2 parseable, and 1 inference failure**. The failed call
+counts as an incorrect question and contributes zero correct fields.
 No model download or API key is needed for this check.
 
 ![An atom-labeled molecule from the CIP-priority task](examples/smoke/images/cip_chain/cip_chain_parent_000001__canonical.png)

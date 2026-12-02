@@ -2,7 +2,9 @@
   "overall": {
     "total": 3,
     "correct": 2,
-    "parseable": 2
+    "parseable": 2,
+    "field_correct": 2,
+    "field_total": 3
   },
   "inference_failure_count": 1,
   "missing_output_count": 0
