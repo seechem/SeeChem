@@ -472,11 +472,13 @@ def main():
     global ROOT, PKG, SOURCE_4148, SOURCE_4221, CANDIDATES, BENCH_ROOT
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--earlier-qa", type=Path, required=True)
+    parser.add_argument("--final-qa", type=Path, required=True)
     args = parser.parse_args()
     ROOT = args.source_root
     PKG = ROOT / "open_model_packages" / "chem_core_mixed_autoscore_base"
-    SOURCE_4148 = ROOT / "parent_centered_3d_mol_reasoning_benchmark" / "analysis" / "parent_consistent_expansion_v2_all_tasks" / "outputs" / "selected_qa_parent_consistent_expansion_v2_per_parent_complete_round1_v2.jsonl"
-    SOURCE_4221 = ROOT / "parent_centered_3d_mol_reasoning_benchmark" / "analysis" / "parent_consistent_expansion_v2_all_tasks" / "outputs" / "selected_qa_parent_consistent_expansion_v2_final8_plus5100_fill_v2.jsonl"
+    SOURCE_4148 = args.earlier_qa
+    SOURCE_4221 = args.final_qa
     CANDIDATES = PKG / "reports" / "source_candidates.txt"
     BENCH_ROOT = ROOT / "parent_centered_3d_mol_reasoning_benchmark"
 
