@@ -1,6 +1,6 @@
 # SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models
 
-Accepted to the **AAAI 2027 Main Technical Track**. This repository provides the
+This paper has been accepted to the **AAAI 2027 Main Technical Track**. This repository provides the
 evaluation tools for the **AAAI v1.2** benchmark.
 
 ## Quick start
@@ -20,6 +20,16 @@ No model download or API key is needed for this check.
 ![An atom-labeled molecule from the CIP-priority task](examples/smoke/images/cip_chain/cip_chain_parent_000001__canonical.png)
 
 ## Download the evaluation data
+
+[SeeChem on Hugging Face](https://huggingface.co/datasets/AI4Chem-Research/SeeChem)
+provides the `stage1`, `stage2`, and `stage3` test splits as Parquet files.
+
+```python
+from datasets import load_dataset
+
+dataset = load_dataset("AI4Chem-Research/SeeChem", "stage1", split="test")
+```
+
 
 [Download the AAAI v1.2 evaluation archive](https://github.com/AI4Chem-Research/SeeChem/releases/download/aaai-v1.2-eval/seechem-aaai-v1.2-eval.zip).
 It contains `eval.jsonl`, `scoring.json`, **380 PNGs**, and a checksum
