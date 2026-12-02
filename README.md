@@ -1,7 +1,7 @@
 # SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models
 
-This paper has been accepted to the **AAAI 2027 Main Technical Track**. This repository provides the
-evaluation tools for the **SeeChem** benchmark.
+This paper has been accepted to the **AAAI 2027 Main Technical Track**. This repository provides
+the **SeeChem** dataset and evaluation tools.
 
 ## Quick start
 
@@ -59,77 +59,22 @@ software against illustrative predictions.
 Models.* Accepted to the AAAI Conference on Artificial Intelligence, 2027.
 Camera-ready author metadata and the proceedings link will be added when finalized.
 
-## Run model inference
-
-Run these commands from the repository root. Use Python with PyTorch, Pillow,
-and Transformers installed for GPU inference. The scorer uses the Python
-standard library. The example filenames below stand for your own local copies
-of the SeeChem evaluation payload, scoring metadata, and model checkpoint.
-
-```text
-data/
-├── eval.jsonl
-├── scoring.json
-└── images/
-models/
-└── checkpoint/
-```
-
-Use relative image references such as `images/example.png` in the payload's
-`image_paths` field. The runner resolves them relative to the JSONL file.
-Keep the payload's sample IDs aligned with the scoring metadata. If your
-archived payload still contains source-machine paths, use the release image
-path map to rewrite only `image_paths` in a runtime copy. Keep the archived
-JSONL and its checksums with the release.
-
 ## Repository layout
 
-- `evaluation/inference/` contains the local CUDA and API runners.
-- `evaluation/scoring/` scores prediction JSONL from either runner.
-- `data/build/` contains historical package build and migration scripts.
-- `training/` contains the post-SFT evaluation driver.
+- `evaluation/` contains the scorer and optional runners for evaluating external models.
+- `examples/smoke/` contains a small set of benchmark questions, images, and example outputs.
+- `data/build/` contains dataset preparation scripts.
 
-## Model downloads
+## Optional evaluation with an external model
 
-These checkpoints match the model or variant names in the archived SeeChem
-runs. The exact historical Hub commit is unavailable for some checkpoints.
-Models with a native adapter or a model-specific decoding protocol require that
-adapter or protocol to reproduce the historical score.
-
-- [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
-- [Qwen3-VL-32B-Instruct-FP8](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-FP8)
-- [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B)
-- [InternVL3.5-14B](https://huggingface.co/OpenGVLab/InternVL3_5-14B)
-- [SmolVLM2-2.2B-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct)
-- [ChemVLM-8B](https://huggingface.co/AI4Chem/ChemVLM-8B)
-- [ChemVLM-26B-1-2](https://huggingface.co/AI4Chem/ChemVLM-26B-1-2)
-- [ChemDFM-X-v1.0-13B](https://huggingface.co/OpenDFM/ChemDFM-X-v1.0-13B)
-- [ChemVLR-7B](https://huggingface.co/xxxllz/ChemVLR-7B)
-- [RxnIM / ReactionImgLLM-7B](https://huggingface.co/datasets/CYF200127/RxnIM/blob/main/RxnIM-7b.zip)
-  (the authors distribute the checkpoints from a dataset repository)
-- [TinyChemVL-4B](https://modelscope.cn/models/Noct25/TinyChemVL)
-  (the authors distribute weights on ModelScope)
-- OpenAI API (hosted baseline)
-
-The post-SFT comparison uses [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)
-as its base. Supply your own trained checkpoint for the SFT side of the
-comparison.
-
-For example, install the Hugging Face CLI and download the 8B checkpoint:
-
-```bash
-python -m pip install huggingface_hub
-hf download Qwen/Qwen3-VL-8B-Instruct --local-dir models/checkpoint
-```
-
-## Run local evaluation
-
-Activate a CUDA-enabled PyTorch environment with Pillow, Transformers and Accelerate. Start with one example per task and layer:
+To evaluate your own model locally, use a CUDA-enabled PyTorch environment
+with Pillow, Transformers, and Accelerate. Pass the path to your external
+checkpoint. The example runs one question per task and layer.
 
 ```bash
 python evaluation/inference/run_vlm_seechem_eval.py \
   --payload data/eval.jsonl \
-  --model models/checkpoint \
+  --model /path/to/your/checkpoint \
   --output outputs/smoke/predictions.jsonl \
   --state outputs/smoke/state.json \
   --mode smoke --per-group 1 --max-new-tokens 512 --seed 20260716
@@ -137,8 +82,8 @@ python evaluation/inference/run_vlm_seechem_eval.py \
 
 ## Score predictions
 
-Use the JSONL produced by either runner as `--outputs`. For the local smoke
-run above, use:
+Pass a prediction JSONL and the scoring metadata file for the questions you
+want to evaluate.
 
 ```bash
 python evaluation/scoring/score_mixed_outputs.py \
@@ -185,29 +130,8 @@ Historical build scripts in `data/build/` accept `--source-root` or `--package-r
 `--help` on the script for its options. Run package migrations on a working
 copy because they update package files.
 
-To run the Linux post-SFT comparison, provide both local checkpoints, the
-training log, and the evaluation inputs. The script also uses Bash, jq, and
-GNU coreutils.
-
-```bash
-TRAIN_RUN=models/sft-checkpoint \
-TRAIN_LOG=outputs/training.log \
-BASE_MODEL=models/base-checkpoint \
-EVAL_ROOT=outputs/comparison \
-PAYLOAD=data/eval.jsonl \
-SCORING=data/scoring.json \
-bash training/run_seechem_after_sft.sh
-```
-
-The SFT comparison driver expects an existing checkpoint. The fine-tuning
-configuration, training data package, and tuned checkpoint are pending separate
-release.
-
-Local model inference runs offline. Prediction and log files may contain paths
-from the machine that generated them.
-
 ## License
 
 SeeChem source code is available under the [Apache License 2.0](LICENSE).
 The SeeChem benchmark questions, images, and annotations are also
-licensed under Apache-2.0. Linked model weights retain their upstream licenses.
+licensed under Apache-2.0.
