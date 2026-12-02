@@ -1,0 +1,3 @@
+{"sample_id": "burgi_dunitz_burgi_dunitz_parent_000001_functional_group_localization_001_v2", "raw_response": "{\"answer\": \"A\"}"}
+{"sample_id": "cip_chain_cip_chain_parent_000001_stereocenter_depth_perception_001_v2", "raw_response": "{\"answer\": \"D\"}"}
+{"sample_id": "e2_antiperiplanar_l1_000003_bond_axis_spatial_localization", "raw_response": null, "inference_error": "HTTP 503"}

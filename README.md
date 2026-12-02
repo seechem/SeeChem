@@ -1,4 +1,54 @@
-# SeeChem AAAI v1.2 evaluation
+# SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models
+
+Accepted to the **AAAI 2027 Main Technical Track**. This repository provides the
+evaluation tools for the **AAAI v1.2** benchmark.
+
+## Quick start
+
+From a fresh checkout, run this with Python 3.10 or later:
+
+```sh
+python3 evaluation/quickstart.py
+```
+
+The command checks the bundled images, scores illustrative predictions for three
+real benchmark questions, and compares the scores with the expected values.
+It should report **2 correct, 2 parseable, and 1 inference failure**.
+No model download or API key is needed for this check.
+
+![An atom-labeled molecule from the CIP-priority task](examples/smoke/images/cip_chain/cip_chain_parent_000001__canonical.png)
+
+## Download the evaluation data
+
+[Download the AAAI v1.2 evaluation archive](https://github.com/AI4Chem-Research/SeeChem/releases/download/aaai-v1.2-eval/seechem-aaai-v1.2-eval.zip).
+It contains `eval.jsonl`, `scoring.json`, **380 PNGs**, and a checksum
+manifest. It covers **5,421 questions** spanning CIP priority, Re/Si face,
+E2 anti-periplanar geometry, Bürgi–Dunitz approach, and torsion preference.
+Unzip it into `data/`. For existing model predictions, run:
+
+```sh
+python3 evaluation/quickstart.py --predictions predictions.jsonl --scoring data/scoring.json --out-dir scores
+```
+
+The downloadable archive preserves the frozen prompts and scoring targets,
+uses portable image paths, and omits internal provenance. Historical QA
+records include known issues, including 17 prompt/schema mismatches flagged by
+a release audit. Treat this as the historical v1.2 evaluation snapshot.
+
+## Historical results
+
+Whole-question strict accuracy on the 5,421-question AAAI v1.2 replay was
+36.06% for GPT-5.5, 35.29% for Qwen3-VL-32B, and 29.55% for InternVL3.5-14B.
+These are historical replay results. The bundled quick start checks the
+software against illustrative predictions.
+
+## Citation
+
+*SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language
+Models.* Accepted to the AAAI Conference on Artificial Intelligence, 2027.
+Camera-ready author metadata and the proceedings link will be added when finalized.
+
+## Run model inference
 
 Run these commands from the repository root. Use Python with PyTorch, Pillow,
 and Transformers installed for GPU inference. The scorer uses the Python
@@ -137,6 +187,10 @@ PAYLOAD=data/eval.jsonl \
 SCORING=data/scoring.json \
 bash training/run_seechem_v1_2_after_sft.sh
 ```
+
+The SFT comparison driver expects an existing checkpoint. The fine-tuning
+configuration, training data package, and tuned checkpoint are pending separate
+release.
 
 Local model inference runs offline. Prediction and log files may contain paths
 from the machine that generated them.

@@ -1,0 +1,9 @@
+{
+  "overall": {
+    "total": 3,
+    "correct": 2,
+    "parseable": 2
+  },
+  "inference_failure_count": 1,
+  "missing_output_count": 0
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "sample_id": "burgi_dunitz_burgi_dunitz_parent_000001_functional_group_localization_001_v2",
+    "eval_type": "mcq",
+    "gold": "A",
+    "scoring_method": "option_label_accuracy",
+    "schema": {
+      "type": "object",
+      "required": [
+        "answer"
+      ],
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      }
+    },
+    "normalization": {
+      "strip": true,
+      "case_sensitive": true,
+      "json_required": true
+    },
+    "task": "burgi_dunitz",
+    "layer": "layer1",
+    "options": {
+      "A": "Trajectory B: Bürgi–Dunitz-compatible geometry",
+      "B": "2",
+      "C": "0",
+      "D": "none of the above"
+    }
+  },
+  {
+    "sample_id": "cip_chain_cip_chain_parent_000001_stereocenter_depth_perception_001_v2",
+    "eval_type": "mcq",
+    "gold": "D",
+    "scoring_method": "option_label_accuracy",
+    "schema": {
+      "type": "object",
+      "required": [
+        "answer"
+      ],
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      }
+    },
+    "normalization": {
+      "strip": true,
+      "case_sensitive": true,
+      "json_required": true
+    },
+    "task": "cip_chain",
+    "layer": "layer1",
+    "options": {
+      "A": "opposite spatial relation",
+      "B": "projected relation is degenerate",
+      "C": "different labeled atom relation",
+      "D": "in_plane"
+    }
+  },
+  {
+    "sample_id": "e2_antiperiplanar_l1_000003_bond_axis_spatial_localization",
+    "eval_type": "mcq",
+    "gold": "C",
+    "scoring_method": "option_label_accuracy",
+    "schema": {
+      "type": "object",
+      "required": [
+        "answer"
+      ],
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      }
+    },
+    "normalization": {
+      "strip": true,
+      "case_sensitive": true,
+      "json_required": true
+    },
+    "task": "e2_antiperiplanar",
+    "layer": "layer1",
+    "options": {
+      "A": "Primarily horizontal",
+      "B": "Primarily vertical",
+      "C": "Angled diagonal",
+      "D": "Cannot determine"
+    }
+  }
+]

@@ -31,10 +31,12 @@ def extract_output_text(record):
             return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     if "parsed_output" in record:
         return json.dumps(record["parsed_output"], ensure_ascii=False)
-    return json.dumps(record, ensure_ascii=False)
+    return ""
 
 
 def parse_json_object(record):
+    if record.get("inference_error"):
+        return {}, False
     if isinstance(record.get("parsed_output"), dict):
         return record["parsed_output"], True
     text = extract_output_text(record).strip()
@@ -219,6 +221,7 @@ def main():
             continue
         scored = score_record(meta, outputs[sid])
         scored["missing_output"] = False
+        scored["inference_failed"] = bool(outputs[sid].get("inference_error"))
         rows.append(scored)
 
     out_dir = Path(args.out_dir)
@@ -227,6 +230,7 @@ def main():
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     summary = summarize(rows)
+    summary["inference_failure_count"] = sum(row.get("inference_failed", False) for row in rows)
     summary["missing_output_count"] = len(missing)
     summary["missing_output_sample_ids"] = missing[:1000]
     (out_dir / "metrics_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
