@@ -10,13 +10,13 @@
   <a href="assets/seechem-overview.pdf"><img src="assets/seechem-overview.svg" width="900" alt="Figure 2. SeeChem benchmark composition, three diagnostic stages, and scalable data generation"></a>
 </p>
 
-<p align="center"><a href="assets/seechem-overview.pdf">Figure 2 · Vector PDF</a></p>
+<p align="center"><a href="assets/seechem-overview.pdf">📐 Figure 2 · Vector PDF</a></p>
 
 <p align="center">
-  <a href="https://seechem.github.io/">Project page</a> ·
-  <a href="https://seechem.github.io/assets/seechem-paper.pdf">Paper</a> ·
-  <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">Dataset</a> ·
-  <a href="https://github.com/seechem/SeeChem/releases/tag/evaluation-data">Evaluation archive</a>
+  <a href="https://seechem.github.io/">🌐 Project page</a> ·
+  <a href="https://seechem.github.io/assets/seechem-paper.pdf">📖 Paper</a> ·
+  <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">🤗 Dataset</a> ·
+  <a href="https://github.com/seechem/SeeChem/releases/tag/evaluation-data">📦 Evaluation archive</a>
 </p>
 
 ## Contents
