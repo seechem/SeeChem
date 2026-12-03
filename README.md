@@ -26,7 +26,6 @@
 - [Quick start](#quick-start)
 - [Evaluation](#evaluation)
 - [Results](#results)
-- [Citation](#citation)
 - [Repository layout and license](#repository-layout-and-license)
 
 ## About SeeChem
@@ -145,21 +144,6 @@ These are historical replay results. The bundled quick start checks the
 software against illustrative predictions.
 
 See the [camera-ready paper](https://seechem.github.io/assets/seechem-paper.pdf) for the full experiments and stage-wise analysis.
-
-## Citation
-
-```bibtex
-@inproceedings{li2027seechem,
-  title = {{SeeChem}: A Diagnostic Benchmark for {3D} Chemical
-           Reasoning in Vision-Language Models},
-  author = {Li, Mingxian and Xiang, Kun and Dong, Xiao and Li, Haoyuan
-            and Zhao, Zhen-Hua and Tan, Jingbin and Zhang, Terry Jingchen
-            and Hu, Haiyang and Fang, Yangle and Liu, Kunkun
-            and Zhang, Changzheng and Tu, Dandan and Liang, Xiaodan},
-  booktitle = {AAAI Conference on Artificial Intelligence},
-  year = {2027}
-}
-```
 
 ## Repository layout and license
 
