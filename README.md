@@ -1,5 +1,4 @@
-<h1 align="center">SeeChem</h1>
-<p align="center"><strong>A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models</strong></p>
+<h1 align="center"><sub>SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models</sub></h1>
 
 <p align="center">
   <a href="https://seechem.github.io/assets/seechem-paper.pdf"><img alt="Paper · AAAI 2027" src="https://img.shields.io/badge/Paper-AAAI%202027-4259a8"></a>
@@ -8,8 +7,10 @@
 </p>
 
 <p align="center">
-  <a href="https://seechem.github.io/"><img src="https://seechem.github.io/assets/molecule.png" width="300" alt="Annotated molecular conformer from SeeChem"></a>
+  <a href="assets/seechem-overview.pdf"><img src="assets/seechem-overview.svg" width="900" alt="Figure 2. SeeChem benchmark composition, three diagnostic stages, and scalable data generation"></a>
 </p>
+
+<p align="center"><a href="assets/seechem-overview.pdf">Figure 2 · Vector PDF</a></p>
 
 <p align="center">
   <a href="https://seechem.github.io/">Project page</a> ·
@@ -31,10 +32,6 @@
 ## About SeeChem
 
 SeeChem is a diagnostic benchmark for vision-based reasoning over rendered 3D molecular structures. Its three stages test spatial-relation identification, chemical-rule application, and the integration of both. The paper was accepted to the **AAAI 2027 Main Technical Track**.
-
-<p align="center">
-  <a href="https://seechem.github.io/assets/benchmark.png"><img src="https://seechem.github.io/assets/benchmark.png" width="760" alt="SeeChem benchmark composition, stages, and data construction"></a>
-</p>
 
 ## Dataset and examples
 
