@@ -31,7 +31,7 @@ dataset = load_dataset("AI4Chem-Research/SeeChem", "stage1", split="test")
 ```
 
 
-[Download the SeeChem evaluation archive](https://github.com/AI4Chem-Research/SeeChem/releases/download/evaluation-data/seechem-evaluation.zip).
+[Download the SeeChem evaluation archive](https://github.com/seechem/SeeChem/releases/download/evaluation-data/seechem-evaluation.zip).
 It contains `eval.jsonl`, `scoring.json`, **380 PNGs**, and a checksum
 manifest. It covers **5,421 questions** spanning CIP priority, Re/Si face,
 E2 anti-periplanar geometry, Bürgi–Dunitz approach, and torsion preference.
