@@ -1,5 +1,7 @@
 <h1 align="center"><sub>SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models</sub></h1>
 
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+
 <p align="center">
   <a href="https://seechem.github.io/assets/seechem-paper.pdf"><img alt="Paper · AAAI 2027" src="https://img.shields.io/badge/Paper-AAAI%202027-4259a8"></a>
   <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem"><img alt="Dataset · Hugging Face" src="https://img.shields.io/badge/Dataset-Hugging%20Face-926000"></a>
