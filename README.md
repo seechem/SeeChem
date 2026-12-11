@@ -3,7 +3,7 @@
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
 <p align="center">
-  <a href="https://seechem.github.io/assets/seechem-paper.pdf"><img alt="Paper · AAAI 2027" src="https://img.shields.io/badge/Paper-AAAI%202027-4259a8"></a>
+  <a href="https://arxiv.org/abs/2612.14655"><img alt="Paper · arXiv" src="https://img.shields.io/badge/Paper-arXiv-4259a8"></a>
   <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem"><img alt="Dataset · Hugging Face" src="https://img.shields.io/badge/Dataset-Hugging%20Face-926000"></a>
   <a href="#quick-start"><img alt="Evaluation · Python" src="https://img.shields.io/badge/Evaluation-Python-16755f"></a>
 </p>
@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://seechem.github.io/">🌐 Project page</a> ·
-  <a href="https://seechem.github.io/assets/seechem-paper.pdf">📖 Paper</a> ·
+  <a href="https://arxiv.org/abs/2612.14655">📖 Paper (arXiv)</a> ·
   <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">🤗 Dataset</a> ·
   <a href="https://github.com/seechem/SeeChem/releases/tag/evaluation-data">📦 Evaluation archive</a>
 </p>
@@ -28,6 +28,7 @@
 - [Quick start](#quick-start)
 - [Evaluation](#evaluation)
 - [Results](#results)
+- [Citation](#citation)
 - [Repository layout and license](#repository-layout-and-license)
 
 ## About SeeChem
@@ -145,7 +146,21 @@ Whole-question strict accuracy on the 5,421-question SeeChem replay was
 These are historical replay results. The bundled quick start checks the
 software against illustrative predictions.
 
-See the [camera-ready paper](https://seechem.github.io/assets/seechem-paper.pdf) for the full experiments and stage-wise analysis.
+See the [arXiv preprint](https://arxiv.org/abs/2612.14655) for the full experiments and stage-wise analysis.
+
+## Citation
+
+```bibtex
+@misc{li2026seechemdiagnosticbenchmark3d,
+      title={SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models},
+      author={Mingxian Li and Kun Xiang and Xiao Dong and Haoyuan Li and Zhen-Hua Zhao and Jingbin Tan and Terry Jingchen Zhang and Haiyang Hu and Yangle Fang and Kunkun Liu and Changzheng Zhang and Dandan Tu and Xiaodan Liang},
+      year={2026},
+      eprint={2612.14655},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.14655},
+}
+```
 
 ## Repository layout and license
 

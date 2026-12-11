@@ -3,7 +3,7 @@
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
 <p align="center">
-  <a href="https://seechem.github.io/assets/seechem-paper.pdf"><img alt="Paper · AAAI 2027" src="https://img.shields.io/badge/Paper-AAAI%202027-4259a8"></a>
+  <a href="https://arxiv.org/abs/2612.14655"><img alt="Paper · arXiv" src="https://img.shields.io/badge/Paper-arXiv-4259a8"></a>
   <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem"><img alt="Dataset · Hugging Face" src="https://img.shields.io/badge/Dataset-Hugging%20Face-926000"></a>
   <a href="#快速开始"><img alt="Evaluation · Python" src="https://img.shields.io/badge/Evaluation-Python-16755f"></a>
 </p>
@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://seechem.github.io/">🌐 项目主页</a> ·
-  <a href="https://seechem.github.io/assets/seechem-paper.pdf">📖 论文</a> ·
+  <a href="https://arxiv.org/abs/2612.14655">📖 论文（arXiv）</a> ·
   <a href="https://huggingface.co/datasets/AI4Chem-Research/SeeChem">🤗 数据集</a> ·
   <a href="https://github.com/seechem/SeeChem/releases/tag/evaluation-data">📦 评测包</a>
 </p>
@@ -27,6 +27,7 @@
 - [快速开始](#快速开始)
 - [评测](#评测)
 - [结果](#结果)
+- [引用](#引用)
 - [仓库结构与许可](#仓库结构与许可)
 
 ## 关于 SeeChem
@@ -107,7 +108,21 @@ python evaluation/inference/run_api_seechem_eval.py \
 
 ## 结果
 
-在 **5,421 道题**的历史回放中，整题严格准确率分别为 GPT-5.5 **36.06%**、Qwen3-VL-32B **35.29%**、InternVL3.5-14B **29.55%**。上面的自检使用示例预测检验评分流程。完整实验及分阶段分析见论文。[论文 PDF](https://seechem.github.io/assets/seechem-paper.pdf)
+在 **5,421 道题**的历史回放中，整题严格准确率分别为 GPT-5.5 **36.06%**、Qwen3-VL-32B **35.29%**、InternVL3.5-14B **29.55%**。上面的自检使用示例预测检验评分流程。完整实验及分阶段分析见 [arXiv 预印本](https://arxiv.org/abs/2612.14655)
+
+## 引用
+
+```bibtex
+@misc{li2026seechemdiagnosticbenchmark3d,
+      title={SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models},
+      author={Mingxian Li and Kun Xiang and Xiao Dong and Haoyuan Li and Zhen-Hua Zhao and Jingbin Tan and Terry Jingchen Zhang and Haiyang Hu and Yangle Fang and Kunkun Liu and Changzheng Zhang and Dandan Tu and Xiaodan Liang},
+      year={2026},
+      eprint={2612.14655},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.14655},
+}
+```
 
 ## 仓库结构与许可
 
