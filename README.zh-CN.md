@@ -120,6 +120,8 @@ python evaluation/inference/run_api_seechem_eval.py \
 
 ## 引用
 
+下方 BibTeX 附有论文中的共同贡献说明。
+
 ```bibtex
 @misc{li2026seechemdiagnosticbenchmark3d,
       title={SeeChem: A Diagnostic Benchmark for 3D Chemical Reasoning in Vision-Language Models},
@@ -129,6 +131,7 @@ python evaluation/inference/run_api_seechem_eval.py \
       archivePrefix={arXiv},
       primaryClass={cs.CV},
       url={https://arxiv.org/abs/2612.14655},
+      note={Mingxian Li, Kun Xiang, and Xiao Dong contributed equally.},
 }
 ```
 
