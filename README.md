@@ -141,12 +141,15 @@ provider deployment and request settings.
 
 ## Results
 
-Whole-question strict accuracy on the 5,421-question SeeChem replay was
-36.06% for GPT-5.5, 35.29% for Qwen3-VL-32B, and 29.55% for InternVL3.5-14B.
-These are historical replay results. The bundled quick start checks the
-software against illustrative predictions.
+Selected paper results from [arXiv v1, Table 2](https://arxiv.org/pdf/2612.14655v1#page=6). Overall strict accuracy uses all 5,421 questions. An answer counts as correct only if it meets the output specification and matches the reference in every required field.
 
-See the [arXiv preprint](https://arxiv.org/abs/2612.14655) for the full experiments and stage-wise analysis.
+| Model | Overall strict accuracy |
+| --- | ---: |
+| GPT-5.5 | 38.59% |
+| Qwen3-VL-32B | 25.60% |
+| InternVL3.5-14B | 22.52% |
+
+The [historical replay](https://github.com/seechem/SeeChem/blob/83af010d0da72d5c826d3ed848321ebe777db47c/README.md#results) is a separate record, not the paper's reported results. The bundled quick start only tests the scoring workflow on illustrative predictions.
 
 ## Citation
 

@@ -108,7 +108,15 @@ python evaluation/inference/run_api_seechem_eval.py \
 
 ## 结果
 
-在 **5,421 道题**的历史回放中，整题严格准确率分别为 GPT-5.5 **36.06%**、Qwen3-VL-32B **35.29%**、InternVL3.5-14B **29.55%**。上面的自检使用示例预测检验评分流程。完整实验及分阶段分析见 [arXiv 预印本](https://arxiv.org/abs/2612.14655)
+以下为 [arXiv v1 表 2](https://arxiv.org/pdf/2612.14655v1#page=6) 中的部分模型结果。总体严格准确率以全部 5,421 道题为分母，只有输出符合格式要求且所有必填字段均与参考答案一致，才计为答对。
+
+| 模型 | 总体严格准确率 |
+| --- | ---: |
+| GPT-5.5 | 38.59% |
+| Qwen3-VL-32B | 25.60% |
+| InternVL3.5-14B | 22.52% |
+
+[历史回放](https://github.com/seechem/SeeChem/blob/83af010d0da72d5c826d3ed848321ebe777db47c/README.zh-CN.md#%E7%BB%93%E6%9E%9C)单独保留，不作为论文报告的成绩。快速开始中的自检仅用示例预测检验评分流程。
 
 ## 引用
 
